@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-055638-6218-EnumerateWeakAscentSequencesAvoidingPattern120",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $w_{120}(n)$ be the number of weak ascent sequences of length $n$ that avoid the pattern $120$. Enumerate $w_{120}(n)$ for every nonnegative integer $n$.\n\nThe registered formulation asks for a proof that $w_{120}(0)=1$ and that $w_{120}(n+1)=F(n,1,0,\\{0\\})$ for every $n\\ge 0$, with $F$ given by the following recurrence. For nonnegative integers $r,h,\\ell$ and a finite set $S\\subseteq\\mathbb{N}$, set $F(0,h,\\ell,S)=1$. Use the formulas below, where $\\mathbf{1}_{\\ell\\le a}$ is $1$ when $\\ell\\le a$ and $0$ otherwise.\n\n$$\nb(S,a)=\\max\\bigl(\\{0\\}\\cup\\{s\\in S:s<a\\}\\bigr),\\qquad\nS_a=\\{s-b(S,a):s\\in S\\cup\\{a\\},\\ s\\ge b(S,a)\\}.\n$$\n\n$$\nF(r+1,h,\\ell,S)\n=\\sum_{a=0}^{h}F\\bigl(r,h-b(S,a)+\\mathbf{1}_{\\ell\\le a},a-b(S,a),S_a\\bigr).\n$$",
+          "title": "Enumerating weak ascent sequences that avoid pattern 120",
+          "value": "Determines the entire counting sequence, including length zero, by a finite recurrence on the allowed upper bound, the last entry and the set of distinct previously seen values that can affect subsequent extensions."
+        },
+        "zh": {
+          "statement": "设 $w_{120}(n)$ 为长度 $n$ 且规避模式 $120$ 的弱上升序列数。对每个非负整数 $n$，求 $w_{120}(n)$。\n\n登记的命题要求证明 $w_{120}(0)=1$，并且对每个 $n\\ge 0$ 都有 $w_{120}(n+1)=F(n,1,0,\\{0\\})$。递推函数 $F$ 的参数为非负整数 $r,h,\\ell$ 和有限集合 $S\\subseteq\\mathbb{N}$，初值为 $F(0,h,\\ell,S)=1$。下列公式中，$\\ell\\le a$ 时 $\\mathbf{1}_{\\ell\\le a}$ 为 $1$，其余情形为 $0$。\n\n$$\nb(S,a)=\\max\\bigl(\\{0\\}\\cup\\{s\\in S:s<a\\}\\bigr),\\qquad\nS_a=\\{s-b(S,a):s\\in S\\cup\\{a\\},\\ s\\ge b(S,a)\\}.\n$$\n\n$$\nF(r+1,h,\\ell,S)\n=\\sum_{a=0}^{h}F\\bigl(r,h-b(S,a)+\\mathbf{1}_{\\ell\\le a},a-b(S,a),S_a\\bigr).\n$$",
+          "title": "规避模式一二零的弱上升序列计数",
+          "value": "用追加值的上界、末项与仍可能影响后续扩展的已见数值集合建立有限递推，确定包括长度为零在内的完整计数序列。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Beáta Bényi",
+          "Toufik Mansour",
+          "José L. Ramírez"
+        ],
+        "locator": "Opening paragraph and the row for the pattern one two zero in Table Two, Section Three, page fifteen. The definitions are in Section One, pages one and two.",
+        "path": "README.md",
+        "prior_credit": "Bényi, Mansour, and Ramírez posed the enumeration question and tabulated the first ten positive lengths. The recurrence in the registered formulation is derived for this submission.",
+        "revision": "ef19a1d48a2dcf20bcbb02d15a0da4ca31f7edf0",
+        "sha256": "82c303c6fa490fe750dda3f1b8375fcb3788dfe159aa90e654b252b874123de0"
+      },
+      "state": "preparing",
+      "target_digest": "6b3ec966593e7cd045e51a17f3e6411ecf22109f486a74f9f71187c9a0d8a75b"
+    }
+  }
 }
