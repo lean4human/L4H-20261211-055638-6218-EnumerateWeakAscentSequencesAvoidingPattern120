@@ -24,6 +24,30 @@
           "value": "用追加值的上界、末项与仍可能影响后续扩展的已见数值集合建立有限递推，确定包括长度为零在内的完整计数序列。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty list is admitted and avoids the pattern. The only length-one weak ascent word begins at zero and has no adjacent pair. Its initial state has upper bound one, last value zero and singleton seen set containing zero.",
+        "correspondence": {
+          "conclusion": "The registered target conjoins a count of one at length zero and an all-length equality at each positive length with a specified, terminating finite recurrence.",
+          "correspondence": "The recurrence computes the original counting function by successive extensions. Its update rules and initial state are supplied by the registration, and the authors receive credit for the open question and their tabulated values.",
+          "definitions": "Section One on pages one and two supplies the weak ascent bound, the singleton empty word class, and the definition of avoidance by order isomorphism of subsequences. The frozen definitions implement these conventions.",
+          "hypotheses": "For a positive length the word has natural number entries, begins at zero, and obeys the prefix bound at every later position. All pattern tests involve increasing indices within the word.",
+          "reviewer": "site-review-tqvblX3MvUtVzKK_PsW_huyebyN0YnfL-Q_SUQfDxdA",
+          "scope": "The target covers just the independently stated pattern one two zero case across all lengths. Section Three also contains Conjecture Three dot One about the separate pattern two one zero and the semi-Baxter numbers.",
+          "source_statement": "Section Three, opening paragraph and Table Two on page fifteen of arXiv version four, ask for the enumeration of weak ascent sequences for the remaining avoidance patterns of length three, explicitly including pattern one two zero."
+        },
+        "dependencies": "The source definitions and page fifteen question come from the fixed external paper. The recurrence is the registration’s formulation. The Lean target imports Mathlib and uses natural recursion, finite sets, lists and natural-valued set cardinality.",
+        "domains": "Lengths, word entries, indices and recurrence parameters are natural numbers. The seen-value argument is a finite set of natural numbers. At zero-based position i the earlier prefix contains at most i minus one adjacent pairs, so the ith entry is at most i and each fixed-length class is finite.",
+        "evidence": {
+          "audit_sha256": "b5b53f984ae1c6508d87c7daf83dce587cfa6cdc8bcddcf4cc06f8670a6db2dd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "96f8055c22cf8b0d15100b86b89909deade36920192cf316b2a63eaa1fca8bce"
+        },
+        "nonvacuity": "The all-zero word of every length satisfies the prefix bound and avoids the strict three-value pattern. The sum includes the endpoints zero and the current upper bound, and zero remaining steps give one empty continuation.",
+        "preparer": "site-publication-ef19a1d48a2dcf20bcbb02d15a0da4ca31f7edf0",
+        "reviewer": "site-review-tqvblX3MvUtVzKK_PsW_huyebyN0YnfL-Q_SUQfDxdA",
+        "source_sha256": "82c303c6fa490fe750dda3f1b8375fcb3788dfe159aa90e654b252b874123de0",
+        "target_digest": "6b3ec966593e7cd045e51a17f3e6411ecf22109f486a74f9f71187c9a0d8a75b"
+      },
       "source": {
         "authors": [
           "Beáta Bényi",
@@ -36,7 +60,7 @@
         "revision": "ef19a1d48a2dcf20bcbb02d15a0da4ca31f7edf0",
         "sha256": "82c303c6fa490fe750dda3f1b8375fcb3788dfe159aa90e654b252b874123de0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6b3ec966593e7cd045e51a17f3e6411ecf22109f486a74f9f71187c9a0d8a75b"
     }
   }
