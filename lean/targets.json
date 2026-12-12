@@ -24,6 +24,30 @@
           "value": "用追加值的上界、末项与仍可能影响后续扩展的已见数值集合建立有限递推，确定包括长度为零在内的完整计数序列。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty word has count one. A bound of zero still permits appending zero, the maximum used for a shift has default zero, and depth zero returns one for any state.",
+        "correspondence": {
+          "conclusion": "The empty count is one and every positive-length count equals the specified recurrence initialized at the one-letter zero word.",
+          "correspondence": "The zero-based adjacent pair and triple tests implement the paper definitions. Natural recursion on depth and a finite seen set implement the registered formula, including the upper endpoint of the sum.",
+          "definitions": "Section One defines words over natural numbers, the preceding prefix bound by the weak ascent count, classical pattern occurrence by order-isomorphic subsequences, and the singleton empty-word class.",
+          "hypotheses": "The length is any natural number. Eligible words begin with zero when nonempty, obey the weak prefix bound, and exclude each triple with the last value smaller than the first and the first smaller than the second.",
+          "reviewer": "site-review-vwz7g6071OM0kkp3acboyxpOuFEMiymcmCm_TU-xdKA",
+          "scope": "This covers the entire pattern one two zero subquestion. The recurrence is credited to the registration, and the original enumeration question and tabulated data are credited to the paper authors.",
+          "source_statement": "The authors request enumerations for the remaining length-three patterns in the opening of Section Three. The sixth data row of Table Two singles out the pattern one two zero."
+        },
+        "dependencies": "The target imports Mathlib for natural numbers, finite sets, list operations, and set cardinality. The registered recurrence is defined directly in the target.",
+        "domains": "Word entries, lengths, and the three numerical recursion parameters are natural numbers. The state set is finite and the count is a natural number.",
+        "evidence": {
+          "audit_sha256": "236e04df4978b1b5f033d01f5d846e28b0310ccefe9ccf0a5d1d29ee11e98328",
+          "owner_pull_request": 2,
+          "proposal_sha256": "00f13fd259c72e2d7936e580c198affd9f4229b05f5902708ae4ac9d675cf866"
+        },
+        "nonvacuity": "Every length has a valid all-zero word and the prefix bound makes the set of candidates finite at every fixed length.",
+        "preparer": "site-publication-0548b9307124293715b0219c6b8034c3b625520a",
+        "reviewer": "site-review-vwz7g6071OM0kkp3acboyxpOuFEMiymcmCm_TU-xdKA",
+        "source_sha256": "b474498a7c607faff703f28ebfd4ab40737fbce49cc9581132233fac545e1eeb",
+        "target_digest": "fe60658395fd6f6f80dae68c1699e5e6aedfc5da498049e624a6cf2700c5d72e"
+      },
       "source": {
         "authors": [
           "Beáta Bényi",
@@ -36,7 +60,7 @@
         "revision": "0548b9307124293715b0219c6b8034c3b625520a",
         "sha256": "b474498a7c607faff703f28ebfd4ab40737fbce49cc9581132233fac545e1eeb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fe60658395fd6f6f80dae68c1699e5e6aedfc5da498049e624a6cf2700c5d72e"
     }
   }
