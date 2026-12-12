@@ -14,7 +14,7 @@ def wishpool_target_prop : Prop :=
   let numberAvoiding := fun (n : ℕ) =>
     ({word : List ℕ | word.length = n ∧ weakAscent word ∧ avoids120 word}).ncard
   let countExtensions : ℕ → ℕ → ℕ → Finset ℕ → ℕ :=
-    Nat.rec (motive := fun _ => ℕ → ℕ → ℕ → Finset ℕ → ℕ)
+    Nat.rec (motive := fun _ => ℕ → ℕ → Finset ℕ → ℕ)
       (fun _ _ _ => 1)
       (fun _ count upper last seen =>
         (Finset.range (upper + 1)).sum (fun value =>
