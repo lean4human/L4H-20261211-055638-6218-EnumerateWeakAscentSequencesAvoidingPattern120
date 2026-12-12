@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $w_{120}(n)$ be the number of weak ascent sequences of length $n$ that avoid the pattern $120$. Enumerate $w_{120}(n)$ for every nonnegative integer $n$.",
+      "id": "counting-class",
+      "lean_fragment": "  let numberAvoiding := fun (n : ℕ) =>\n    ({word : List ℕ | word.length = n ∧ weakAscent word ∧ avoids120 word}).ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\ge 1$, a weak ascent sequence is a word $x_1\\cdots x_n$ over the nonnegative integers with $x_1=0$ and the following bound.\n\n$$\nx_i\\le 1+\\bigl|\\{j:1\\le j<i-1,\\ x_j\\le x_{j+1}\\}\\bigr|\n\\qquad(2\\le i\\le n).\n$$\n\nThe empty word is included at length zero. A word avoids $120$ if there are no indices $1\\le i<j<k\\le n$ with $x_k<x_i<x_j$.",
+      "id": "first-entry-and-empty-word",
+      "lean_fragment": "  let weakAscent := fun (word : List ℕ) =>\n    (word = [] ∨ word[0]! = 0) ∧\n    ∀ i : ℕ, 0 < i → i < word.length →\n      word[i]! ≤ weakAscents word i + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\ge 1$, a weak ascent sequence is a word $x_1\\cdots x_n$ over the nonnegative integers with $x_1=0$ and the following bound.\n\n$$\nx_i\\le 1+\\bigl|\\{j:1\\le j<i-1,\\ x_j\\le x_{j+1}\\}\\bigr|\n\\qquad(2\\le i\\le n).\n$$",
+      "id": "weak-ascent-prefix-bound",
+      "lean_fragment": "  let weakAscents := fun (word : List ℕ) (prefixLength : ℕ) =>\n    ((List.range (prefixLength - 1)).filter\n      (fun j => decide (word[j]! ≤ word[j + 1]!))).length\n  let weakAscent := fun (word : List ℕ) =>\n    (word = [] ∨ word[0]! = 0) ∧\n    ∀ i : ℕ, 0 < i → i < word.length →\n      word[i]! ≤ weakAscents word i + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty word is included at length zero. A word avoids $120$ if there are no indices $1\\le i<j<k\\le n$ with $x_k<x_i<x_j$.",
+      "id": "strict-pattern-avoidance",
+      "lean_fragment": "  let avoids120 := fun (word : List ℕ) =>\n    ¬ ∃ i j k : ℕ, i < j ∧ j < k ∧ k < word.length ∧\n      word[k]! < word[i]! ∧ word[i]! < word[j]!",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The registered formulation asks for a proof that $w_{120}(0)=1$ and that $w_{120}(n+1)=F(n,1,0,\\{0\\})$ for every $n\\ge 0$, with $F$ given by the following recurrence. For nonnegative integers $r,h,\\ell$ and a finite set $S\\subseteq\\mathbb{N}$, set $F(0,h,\\ell,S)=1$. Use the formulas below, where $\\mathbf{1}_{\\ell\\le a}$ is $1$ when $\\ell\\le a$ and $0$ otherwise.",
+      "id": "empty-count",
+      "lean_fragment": "  numberAvoiding 0 = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The registered formulation asks for a proof that $w_{120}(0)=1$ and that $w_{120}(n+1)=F(n,1,0,\\{0\\})$ for every $n\\ge 0$, with $F$ given by the following recurrence. For nonnegative integers $r,h,\\ell$ and a finite set $S\\subseteq\\mathbb{N}$, set $F(0,h,\\ell,S)=1$. Use the formulas below, where $\\mathbf{1}_{\\ell\\le a}$ is $1$ when $\\ell\\le a$ and $0$ otherwise.",
+      "id": "recursion-domain-and-base",
+      "lean_fragment": "  let countExtensions : ℕ → ℕ → ℕ → Finset ℕ → ℕ :=\n    Nat.rec (motive := fun _ => ℕ → ℕ → Finset ℕ → ℕ)\n      (fun _ _ _ => 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nb(S,a)=\\max\\bigl(\\{0\\}\\cup\\{s\\in S:s<a\\}\\bigr),\\qquad\nS_a=\\{s-b(S,a):s\\in S\\cup\\{a\\},\\ s\\ge b(S,a)\\}.\n$$",
+      "id": "shift-and-seen-set",
+      "lean_fragment": "          let shift := (seen.filter (fun entry => entry < value)).sup id\n          let nextSeen := ((insert value seen).filter (fun entry => shift ≤ entry)).image\n            (fun entry => entry - shift)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nF(r+1,h,\\ell,S)\n=\\sum_{a=0}^{h}F\\bigl(r,h-b(S,a)+\\mathbf{1}_{\\ell\\le a},a-b(S,a),S_a\\bigr).\n$$",
+      "id": "recursion-step",
+      "lean_fragment": "      (fun _ count upper last seen =>\n        (Finset.range (upper + 1)).sum (fun value =>\n          let shift := (seen.filter (fun entry => entry < value)).sup id\n          let nextSeen := ((insert value seen).filter (fun entry => shift ≤ entry)).image\n            (fun entry => entry - shift)\n          count (upper - shift + (if last ≤ value then 1 else 0))\n            (value - shift) nextSeen))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The registered formulation asks for a proof that $w_{120}(0)=1$ and that $w_{120}(n+1)=F(n,1,0,\\{0\\})$ for every $n\\ge 0$, with $F$ given by the following recurrence. For nonnegative integers $r,h,\\ell$ and a finite set $S\\subseteq\\mathbb{N}$, set $F(0,h,\\ell,S)=1$. Use the formulas below, where $\\mathbf{1}_{\\ell\\le a}$ is $1$ when $\\ell\\le a$ and $0$ otherwise.",
+      "id": "all-positive-lengths",
+      "lean_fragment": "    ∀ n : ℕ, numberAvoiding (n + 1) = countExtensions n 1 0 ({0} : Finset ℕ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0548b9307124293715b0219c6b8034c3b625520a",
+  "reading": {
+    "en": {
+      "contribution": "The registered target gives an exact finite recurrence using the bound for the next value, the last value, and the set of relevant values already seen. It also gives the count at length zero.",
+      "credit": "Beáta Bényi, Toufik Mansour, and José L. Ramírez posed the question in the opening paragraph of Section Three and reported the initial counts in Table Two. The registered recurrence was developed for this submission.",
+      "motivation": "The paper asks for the number of weak ascent sequences avoiding the pattern one two zero at every length and tabulates the first ten positive lengths.",
+      "statement": "Let $w_{120}(n)$ be the number of weak ascent sequences of length $n$ that avoid the pattern $120$. Enumerate $w_{120}(n)$ for every nonnegative integer $n$.\n\nThe registered formulation asks for a proof that $w_{120}(0)=1$ and that $w_{120}(n+1)=F(n,1,0,\\{0\\})$ for every $n\\ge 0$, with $F$ given by the following recurrence. For nonnegative integers $r,h,\\ell$ and a finite set $S\\subseteq\\mathbb{N}$, set $F(0,h,\\ell,S)=1$. Use the formulas below, where $\\mathbf{1}_{\\ell\\le a}$ is $1$ when $\\ell\\le a$ and $0$ otherwise.\n\n$$\nb(S,a)=\\max\\bigl(\\{0\\}\\cup\\{s\\in S:s<a\\}\\bigr),\\qquad\nS_a=\\{s-b(S,a):s\\in S\\cup\\{a\\},\\ s\\ge b(S,a)\\}.\n$$\n\n$$\nF(r+1,h,\\ell,S)\n=\\sum_{a=0}^{h}F\\bigl(r,h-b(S,a)+\\mathbf{1}_{\\ell\\le a},a-b(S,a),S_a\\bigr).\n$$",
+      "title": "Enumerating weak ascent sequences that avoid pattern 120"
+    },
+    "zh": {
+      "contribution": "登记命题用可追加值的上界、末项和仍可能影响扩展的已见数值集合建立有限递推，并给出长度为零的计数。",
+      "credit": "Beáta Bényi、Toufik Mansour 和 José L. Ramírez 在第三节首段提出枚举问题，并在表二报告初始计数。本次登记给出递推公式。",
+      "motivation": "原论文询问每个长度下规避模式一二零的弱上升序列数，并列出了前十个正长度的计数。",
+      "statement": "设 $w_{120}(n)$ 为长度 $n$ 且规避模式 $120$ 的弱上升序列数。对每个非负整数 $n$，求 $w_{120}(n)$。\n\n登记的命题要求证明 $w_{120}(0)=1$，并且对每个 $n\\ge 0$ 都有 $w_{120}(n+1)=F(n,1,0,\\{0\\})$。递推函数 $F$ 的参数为非负整数 $r,h,\\ell$ 和有限集合 $S\\subseteq\\mathbb{N}$，初值为 $F(0,h,\\ell,S)=1$。下列公式中，$\\ell\\le a$ 时 $\\mathbf{1}_{\\ell\\le a}$ 为 $1$，其余情形为 $0$。\n\n$$\nb(S,a)=\\max\\bigl(\\{0\\}\\cup\\{s\\in S:s<a\\}\\bigr),\\qquad\nS_a=\\{s-b(S,a):s\\in S\\cup\\{a\\},\\ s\\ge b(S,a)\\}.\n$$\n\n$$\nF(r+1,h,\\ell,S)\n=\\sum_{a=0}^{h}F\\bigl(r,h-b(S,a)+\\mathbf{1}_{\\ell\\le a},a-b(S,a),S_a\\bigr).\n$$",
+      "title": "规避模式一二零的弱上升序列计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-055638-6218-EnumerateWeakAscentSequencesAvoidingPattern120",
+  "review_scope": {
+    "boundary_cases": "The empty word has count one. A bound of zero still permits appending zero, the maximum used for a shift has default zero, and depth zero returns one for any state.",
+    "correspondence": {
+      "conclusion": "The empty count is one and every positive-length count equals the specified recurrence initialized at the one-letter zero word.",
+      "correspondence": "The zero-based adjacent pair and triple tests implement the paper definitions. Natural recursion on depth and a finite seen set implement the registered formula, including the upper endpoint of the sum.",
+      "definitions": "Section One defines words over natural numbers, the preceding prefix bound by the weak ascent count, classical pattern occurrence by order-isomorphic subsequences, and the singleton empty-word class.",
+      "hypotheses": "The length is any natural number. Eligible words begin with zero when nonempty, obey the weak prefix bound, and exclude each triple with the last value smaller than the first and the first smaller than the second.",
+      "reviewer": "site-review-vwz7g6071OM0kkp3acboyxpOuFEMiymcmCm_TU-xdKA",
+      "scope": "This covers the entire pattern one two zero subquestion. The recurrence is credited to the registration, and the original enumeration question and tabulated data are credited to the paper authors.",
+      "source_statement": "The authors request enumerations for the remaining length-three patterns in the opening of Section Three. The sixth data row of Table Two singles out the pattern one two zero."
+    },
+    "dependencies": "The target imports Mathlib for natural numbers, finite sets, list operations, and set cardinality. The registered recurrence is defined directly in the target.",
+    "domains": "Word entries, lengths, and the three numerical recursion parameters are natural numbers. The state set is finite and the count is a natural number.",
+    "nonvacuity": "Every length has a valid all-zero word and the prefix bound makes the set of candidates finite at every fixed length.",
+    "preparer": "site-publication-0548b9307124293715b0219c6b8034c3b625520a",
+    "reviewer": "site-review-vwz7g6071OM0kkp3acboyxpOuFEMiymcmCm_TU-xdKA",
+    "source_sha256": "b474498a7c607faff703f28ebfd4ab40737fbce49cc9581132233fac545e1eeb",
+    "target_digest": "fe60658395fd6f6f80dae68c1699e5e6aedfc5da498049e624a6cf2700c5d72e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Beáta Bényi",
+      "Toufik Mansour",
+      "José L. Ramírez"
+    ],
+    "locator": "Opening paragraph and the row for the pattern one two zero in Table Two, Section Three, page fifteen. The definitions are in Section One, pages one and two.",
+    "path": "README.md",
+    "prior_credit": "Bényi, Mansour, and Ramírez posed the enumeration question and tabulated the first ten positive lengths. The recurrence in the registered formulation is derived for this submission.",
+    "revision": "0548b9307124293715b0219c6b8034c3b625520a",
+    "sha256": "b474498a7c607faff703f28ebfd4ab40737fbce49cc9581132233fac545e1eeb"
+  },
+  "source_digest": "b474498a7c607faff703f28ebfd4ab40737fbce49cc9581132233fac545e1eeb",
+  "sources": {
+    "README.md": {
+      "sha256": "b474498a7c607faff703f28ebfd4ab40737fbce49cc9581132233fac545e1eeb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let weakAscents := fun (word : List ℕ) (prefixLength : ℕ) =>\n    ((List.range (prefixLength - 1)).filter\n      (fun j => decide (word[j]! ≤ word[j + 1]!))).length\n  let weakAscent := fun (word : List ℕ) =>\n    (word = [] ∨ word[0]! = 0) ∧\n    ∀ i : ℕ, 0 < i → i < word.length →\n      word[i]! ≤ weakAscents word i + 1\n  let avoids120 := fun (word : List ℕ) =>\n    ¬ ∃ i j k : ℕ, i < j ∧ j < k ∧ k < word.length ∧\n      word[k]! < word[i]! ∧ word[i]! < word[j]!\n  let numberAvoiding := fun (n : ℕ) =>\n    ({word : List ℕ | word.length = n ∧ weakAscent word ∧ avoids120 word}).ncard\n  let countExtensions : ℕ → ℕ → ℕ → Finset ℕ → ℕ :=\n    Nat.rec (motive := fun _ => ℕ → ℕ → Finset ℕ → ℕ)\n      (fun _ _ _ => 1)\n      (fun _ count upper last seen =>\n        (Finset.range (upper + 1)).sum (fun value =>\n          let shift := (seen.filter (fun entry => entry < value)).sup id\n          let nextSeen := ((insert value seen).filter (fun entry => shift ≤ entry)).image\n            (fun entry => entry - shift)\n          count (upper - shift + (if last ≤ value then 1 else 0))\n            (value - shift) nextSeen))\n  numberAvoiding 0 = 1 ∧\n    ∀ n : ℕ, numberAvoiding (n + 1) = countExtensions n 1 0 ({0} : Finset ℕ)\n",
+    "state": "preparing",
+    "target_digest": "fe60658395fd6f6f80dae68c1699e5e6aedfc5da498049e624a6cf2700c5d72e"
+  },
+  "target_id": "proposition"
+}

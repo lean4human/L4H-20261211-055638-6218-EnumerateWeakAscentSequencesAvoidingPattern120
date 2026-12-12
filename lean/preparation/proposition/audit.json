@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At length zero the length equality permits the unique empty list, subject to the stated predicates.",
+      "clause": "counting-class",
+      "conclusion": "Set cardinality gives the number of eligible words as defined on page two of the source.",
+      "definitions": "The set comprehension retains precisely the lists of the chosen length satisfying weak ascent and avoidance.",
+      "dependencies": "The index bound gives finitely many lists at each length, so natural set cardinality is the intended count.",
+      "hypotheses": "Membership simultaneously requires the length equality and both combinatorial predicates.",
+      "nonvacuity": "The all-zero list is admissible at every length and each entry is bounded by its zero-based index.",
+      "quantifiers": "For any fixed natural length, the counted objects range over all lists of natural numbers.",
+      "scope_and_credit": "This class is the pattern one two zero row of Table Two in the question of Bényi, Mansour, and Ramírez.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list satisfies the first disjunct and has no position admitting the lower and upper index bounds.",
+      "clause": "first-entry-and-empty-word",
+      "conclusion": "The first disjunction enforces a zero leading value exactly in the positive-length case.",
+      "definitions": "The list is empty or its entry at zero is zero, and the remaining positions must satisfy the prefix bound.",
+      "dependencies": "The list test uses an empty-list equality and a zero-based first lookup of natural entries.",
+      "hypotheses": "For a nonempty list, index zero is valid by its length and the first disjunct is false.",
+      "nonvacuity": "The one-entry zero word satisfies the first-entry condition and has no later position.",
+      "quantifiers": "The first-entry constraint applies to every positive-length word and the empty word is allowed separately.",
+      "scope_and_credit": "Page one of Section One explicitly sets the length-zero class to the singleton empty word.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the second one-based position the preceding prefix has length one and no adjacent pair.",
+      "clause": "weak-ascent-prefix-bound",
+      "conclusion": "The tested entry is at most one plus the count of adjacent weak ascents in the preceding prefix.",
+      "definitions": "At index i the range enumerates adjacent pairs within the prefix of length i, filtered by weak increase.",
+      "dependencies": "List range excludes its upper endpoint, and the Boolean filter decides the non-strict comparison.",
+      "hypotheses": "Positivity and the upper index bound keep the tested entry and all prefix pair accesses inside the list.",
+      "nonvacuity": "A repeated adjacent value qualifies for the weak ascent count and zero entries satisfy each bound.",
+      "quantifiers": "The universal bound ranges over zero-based indices from one through the last valid index.",
+      "scope_and_credit": "The prefix rule is the weak-ascent definition on page one of the source, with indices translated to zero-based form.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lengths below three admit no witness, and equality among the three entries cannot witness this pattern.",
+      "clause": "strict-pattern-avoidance",
+      "conclusion": "Avoidance is the absence of every subsequence with these strict relative ranks.",
+      "definitions": "The first value is the middle rank, the second is the largest, and the third is the smallest.",
+      "dependencies": "Zero-based list indexing implements the paper’s order-isomorphism criterion up to the index shift.",
+      "hypotheses": "The final index bound also bounds the first and second positions because both precede the final one.",
+      "nonvacuity": "An all-zero list avoids the pattern because it has no strictly ordered triple of values.",
+      "quantifiers": "The negated existence ranges over three strictly ordered natural positions inside the word.",
+      "scope_and_credit": "This specializes the classical subsequence definition on page two to the pattern one two zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length zero is handled directly before representing positive lengths as natural successors.",
+      "clause": "empty-count",
+      "conclusion": "The equality fixes the count of empty words to one as a separate part of the enumeration.",
+      "definitions": "The left member is the cardinality of the class satisfying both predicates at length zero.",
+      "dependencies": "The conjunct uses the list cardinality definition and the predicates defined earlier in the target.",
+      "hypotheses": "The only list of length zero is empty, and the position and triple tests have no witnesses.",
+      "nonvacuity": "The empty list itself is the unique counted object and supplies the cardinality one.",
+      "quantifiers": "The first conjunct asserts a single equality at the fixed natural length zero.",
+      "scope_and_credit": "The convention is explicit in Section One even though Table Two starts at positive length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial recursion result is one even for an empty seen set or an upper bound of zero.",
+      "clause": "recursion-domain-and-base",
+      "conclusion": "It returns one, representing the unique continuation with no positions remaining.",
+      "definitions": "Natural recursion is on the extension depth and each result is a function of the bound, last value and seen set.",
+      "dependencies": "The recursor receives the depth as its index, and its motive returns only the three-argument state function.",
+      "hypotheses": "The zero-depth function accepts all three state arguments and has no further condition on them.",
+      "nonvacuity": "Depth zero is reachable at the first positive word length, and natural recursion defines every depth.",
+      "quantifiers": "For all natural depths, bounds and last values, the state also takes an arbitrary finite set of natural values.",
+      "scope_and_credit": "The finite state recurrence is introduced by the registration to answer the original all-length question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty filter gives zero and equality with the shift is admitted by the second filter.",
+      "clause": "shift-and-seen-set",
+      "conclusion": "The finite-set image is precisely the set of translated surviving values in the manuscript.",
+      "definitions": "The supremum of seen values strictly below the candidate has default zero, implementing the maximum with zero adjoined.",
+      "dependencies": "The supremum uses the natural order with bottom zero and the finite-set image retains each distinct translated value.",
+      "hypotheses": "The set update inserts the candidate, keeps values at least the shift and subtracts the shift after filtering.",
+      "nonvacuity": "The shift is between zero and the candidate, so the inserted candidate survives the filter.",
+      "quantifiers": "Each candidate appended value gives a shift and a finite updated set for whichever state is supplied.",
+      "scope_and_credit": "This state update belongs to the proposed recurrence, while the rank predicate comes from the cited paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The summation includes its upper endpoint, and equal old and appended values give the increment of one.",
+      "clause": "recursion-step",
+      "conclusion": "Summing those prior-depth values gives the full successor value of the recurrence.",
+      "definitions": "The prior-depth call receives the shifted bound with a weak-ascent increment, the shifted last value and the updated set.",
+      "dependencies": "The range at one past the bound and the conditional on the old last value implement the sum and indicator.",
+      "hypotheses": "The shift is at most the candidate, and the candidate at most the bound, so both subtractions are exact natural differences.",
+      "nonvacuity": "Every bound includes candidate zero, and every depth step calls the previous depth with a valid state.",
+      "quantifiers": "For each successor depth and state, the sum includes each natural candidate from zero through the state bound.",
+      "scope_and_credit": "The update gives a concrete formula for the registered enumeration and is credited to the registration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero gives length one and a depth-zero count of one, with the empty-word count handled in the other conjunct.",
+      "clause": "all-positive-lengths",
+      "conclusion": "The equality determines the number of pattern one two zero avoiders at each positive length from the recurrence.",
+      "definitions": "The right side counts extensions of the root word zero from upper bound one, last value zero and seen singleton zero.",
+      "dependencies": "The equality uses the defined cardinality and the full recursion on depth initialized by the singleton finite set.",
+      "hypotheses": "The prefix rule allows only the root word at length one, and its weak ascent count before any extension is zero.",
+      "nonvacuity": "The word consisting only of zero realizes the initial state and the all-zero word extends to every finite length.",
+      "quantifiers": "Every natural index is included so that the successor on the left runs over all positive lengths.",
+      "scope_and_credit": "The universal equality answers the enumeration asked in Section Three, using the recurrence supplied by the registration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "00f13fd259c72e2d7936e580c198affd9f4229b05f5902708ae4ac9d675cf866",
+  "repository": "lean4human/L4H-20261211-055638-6218-EnumerateWeakAscentSequencesAvoidingPattern120",
+  "reviewer_operation": "site-review-vwz7g6071OM0kkp3acboyxpOuFEMiymcmCm_TU-xdKA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section One on pages one and two supplies the prefix condition, empty-word convention, order-isomorphic pattern test, and counting definition. Section Three on page fifteen explicitly asks for the remaining length-three cases and lists pattern one two zero in Table Two. The frozen formulation gives a recurrence to determine that entire sequence, starting with the empty term and quantifying over every successor length. The clauses cover both class predicates, the cardinality and both length cases, the full recursion domain, its base value, shift, finite-set update, inclusive sum and initial state. The related semi-Baxter statement concerns pattern two one zero and has its own Conjecture Three point One.",
+  "source_digest": "b474498a7c607faff703f28ebfd4ab40737fbce49cc9581132233fac545e1eeb",
+  "target_id": "proposition"
+}
