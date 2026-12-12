@@ -33,11 +33,11 @@
         "locator": "Opening paragraph and the row for the pattern one two zero in Table Two, Section Three, page fifteen. The definitions are in Section One, pages one and two.",
         "path": "README.md",
         "prior_credit": "Bényi, Mansour, and Ramírez posed the enumeration question and tabulated the first ten positive lengths. The recurrence in the registered formulation is derived for this submission.",
-        "revision": "ef19a1d48a2dcf20bcbb02d15a0da4ca31f7edf0",
-        "sha256": "82c303c6fa490fe750dda3f1b8375fcb3788dfe159aa90e654b252b874123de0"
+        "revision": "0548b9307124293715b0219c6b8034c3b625520a",
+        "sha256": "b474498a7c607faff703f28ebfd4ab40737fbce49cc9581132233fac545e1eeb"
       },
       "state": "preparing",
-      "target_digest": "6b3ec966593e7cd045e51a17f3e6411ecf22109f486a74f9f71187c9a0d8a75b"
+      "target_digest": "fe60658395fd6f6f80dae68c1699e5e6aedfc5da498049e624a6cf2700c5d72e"
     }
   }
 }
